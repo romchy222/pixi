@@ -23,11 +23,16 @@ window.addEventListener('orientationchange', handleResize);
 // Загрузка ресурсов и инициализация мира
 async function load() {
   try {
-    // Можно добавить загрузку текстур если нужно
-    // const dirtTexture = await PIXI.Assets.load("assets/dirt.png");
+    // Создаем простые цветные текстуры
+    const graphics = new PIXI.Graphics();
+    graphics.beginFill(0x8B4513); // Коричневый цвет для земли
+    graphics.drawRect(0, 0, 16, 16);
+    graphics.endFill();
+    
+    const dirtTexture = app.renderer.generateTexture(graphics);
     
     const textures = {
-      // dirt: dirtTexture,
+      dirt: dirtTexture,
     };
 
     // Создаем мир
