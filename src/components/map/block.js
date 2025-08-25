@@ -1,5 +1,5 @@
-import * as PIXI from "pixi.js";
-import { BLOCK_SIZE} from '../../config.js';
+import * as PIXI from "https://cdn.skypack.dev/pixi.js";
+import { BLOCK_SIZE} from './config.js';
 
 export class Block {
     constructor(x, y, type, texture) {
