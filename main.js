@@ -1,119 +1,80 @@
 /**
- * Main entry point for the Terraria-like game
- * Initializes the PixiJS application and starts the game loop
+ * Простая инициализация PixiJS приложения
  */
 
-import { Application } from './src/core/Application.js';
-
-// Global application instance
+// Глобальная переменная для PixiJS приложения
 let app;
 
 /**
- * Initialize the game application
+ * Инициализация игры
  */
 async function initGame() {
     try {
-        // Show loading indicator
-        showLoading();
-        
-        // Create and initialize the main application
-        app = new Application();
-        await app.initialize();
-        
-        // Hide loading indicator
-        hideLoading();
-        
-        console.log('Game initialized successfully');
+        // Получаем canvas элемент
+        const canvas = document.getElementById('game-canvas');
+        if (!canvas) {
+            throw new Error('Canvas element not found');
+        }
+
+        // Создаем PixiJS приложение
+        app = new PIXI.Application({
+            view: canvas,
+            width: window.innerWidth,
+            height: window.innerHeight,
+            backgroundColor: 0x87CEEB, // Небесно-голубой фон
+            antialias: true,
+            resolution: window.devicePixelRatio || 1,
+            autoDensity: true
+        });
+
+        // Делаем stage интерактивным
+        app.stage.interactive = true;
+
+        console.log('PixiJS приложение инициализировано');
+        console.log('Тип рендерера:', app.renderer.type === PIXI.RENDERER_TYPE.WEBGL ? 'WebGL' : 'Canvas');
+
     } catch (error) {
-        console.error('Failed to initialize game:', error);
-        showError('Failed to initialize game: ' + error.message);
+        console.error('Ошибка инициализации:', error);
+        showError('Не удалось инициализировать игру: ' + error.message);
     }
 }
 
 /**
- * Show loading indicator
- */
-function showLoading() {
-    const gameContainer = document.getElementById('game-container');
-    const loadingDiv = document.createElement('div');
-    loadingDiv.className = 'loading';
-    loadingDiv.id = 'loading';
-    loadingDiv.innerHTML = `
-        <h2>Loading Game...</h2>
-        <p>Initializing PixiJS renderer...</p>
-    `;
-    gameContainer.appendChild(loadingDiv);
-}
-
-/**
- * Hide loading indicator
- */
-function hideLoading() {
-    const loading = document.getElementById('loading');
-    if (loading) {
-        loading.classList.add('hidden');
-        setTimeout(() => loading.remove(), 500);
-    }
-}
-
-/**
- * Show error message
- * @param {string} message - Error message to display
+ * Показать сообщение об ошибке
  */
 function showError(message) {
-    hideLoading();
     const gameContainer = document.getElementById('game-container');
     const errorDiv = document.createElement('div');
     errorDiv.className = 'error-message';
     errorDiv.innerHTML = `
-        <h3>Error</h3>
+        <h3>Ошибка</h3>
         <p>${message}</p>
-        <button onclick="location.reload()">Reload</button>
+        <button onclick="location.reload()">Перезагрузить</button>
     `;
     gameContainer.appendChild(errorDiv);
 }
 
 /**
- * Handle window resize events
+ * Обработка изменения размера окна
  */
 function handleResize() {
-    if (app && app.renderer) {
-        app.handleResize();
+    if (app) {
+        app.renderer.resize(window.innerWidth, window.innerHeight);
     }
 }
 
-/**
- * Handle visibility change (tab focus/blur)
- */
-function handleVisibilityChange() {
-    if (app && app.gameLoop) {
-        if (document.hidden) {
-            app.gameLoop.pause();
-        } else {
-            app.gameLoop.resume();
-        }
-    }
-}
-
-// Event listeners
+// Слушатели событий
 window.addEventListener('resize', handleResize);
 window.addEventListener('orientationchange', handleResize);
-document.addEventListener('visibilitychange', handleVisibilityChange);
 
-// Handle errors globally
+// Обработка ошибок
 window.addEventListener('error', (event) => {
-    console.error('Global error:', event.error);
-    showError('An unexpected error occurred: ' + event.error.message);
+    console.error('Глобальная ошибка:', event.error);
+    showError('Произошла неожиданная ошибка: ' + event.error.message);
 });
 
-// Handle unhandled promise rejections
-window.addEventListener('unhandledrejection', (event) => {
-    console.error('Unhandled promise rejection:', event.reason);
-    showError('An unexpected error occurred: ' + event.reason);
-});
-
-// Initialize the game when the page loads
+// Инициализация при загрузке страницы
 document.addEventListener('DOMContentLoaded', initGame);
 
-// Expose app globally for debugging
+// Экспорт приложения для отладки
 window.gameApp = () => app;
