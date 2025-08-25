@@ -23,17 +23,7 @@ window.addEventListener('orientationchange', handleResize);
 // Загрузка ресурсов и инициализация мира
 async function load() {
   try {
-    // Создаем простые цветные текстуры
-    const graphics = new PIXI.Graphics();
-    graphics.beginFill(0x8B4513); // Коричневый цвет для земли
-    graphics.drawRect(0, 0, 16, 16);
-    graphics.endFill();
-    
-    const dirtTexture = app.renderer.generateTexture(graphics);
-    
-    const textures = {
-      dirt: dirtTexture,
-    };
+    const textures = {};
 
     // Создаем мир
     new World(app, textures);
