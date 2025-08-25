@@ -1,41 +1,34 @@
-// Импортируем World из map папки
 import { World } from "./src/components/map/world.js";
 
-// Инициализация PixiJS приложения
 const app = new PIXI.Application({
-  view: document.getElementById('game-canvas'),
-  width: window.innerWidth,
-  height: window.innerHeight,
-  backgroundColor: 0x87ceeb, // голубое небо
-  antialias: true,
-  resolution: window.devicePixelRatio || 1,
-  autoDensity: true
+    width: window.innerWidth,
+    height: window.innerHeight,
+    backgroundColor: 0x87ceeb, // голубое небо
+});
+document.body.appendChild(app.view);
+
+PIXI.settings.SCALE_MODE = PIXI.SCALE_MODES.NEAREST;
+
+// Сделать canvas полностью на весь экран
+app.view.style.position = "absolute";
+app.view.style.top = "0";
+app.view.style.left = "0";
+app.view.style.width = "100%";
+app.view.style.height = "100%";
+
+// Обработчик изменения размера окна
+window.addEventListener("resize", () => {
+    app.renderer.resize(window.innerWidth, window.innerHeight);
 });
 
-// Обработка изменения размера окна
-function handleResize() {
-  app.renderer.resize(window.innerWidth, window.innerHeight);
-}
-
-window.addEventListener('resize', handleResize);
-window.addEventListener('orientationchange', handleResize);
-
-// Загрузка ресурсов и инициализация мира
 async function load() {
-  try {
-    const textures = {};
+    const dirtTexture = await PIXI.Assets.load("assets/dirt.png");
 
-    // Создаем мир
+    const textures = {
+        dirt: dirtTexture,
+    };
+
     new World(app, textures);
-    
-    console.log('Игра инициализирована успешно');
-  } catch (error) {
-    console.error('Ошибка загрузки:', error);
-  }
 }
 
-// Запускаем игру
 load();
-
-// Экспорт для отладки
-window.gameApp = () => app;
