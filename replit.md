@@ -5,6 +5,7 @@ This is a comprehensive PixiJS-based game foundation for building 2D sandbox gam
 # User Preferences
 
 Preferred communication style: Simple, everyday language.
+Language: Russian (русский язык) - все общение и документация должны быть на русском языке.
 
 # System Architecture
 
