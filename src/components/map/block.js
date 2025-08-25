@@ -1,3 +1,4 @@
+import * as PIXI from "pixi.js";
 import { BLOCK_SIZE} from '../../config.js';
 
 export class Block{
